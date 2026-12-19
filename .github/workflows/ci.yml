@@ -1,5 +1,5 @@
 name: ML CI
-run-name: "Fix the deliberate bug"
+
 on:
   push:
     branches: [main]
