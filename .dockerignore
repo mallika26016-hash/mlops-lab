@@ -1,0 +1,9 @@
+venv/
+.git/
+.dvc/
+.github/
+tests/
+monitoring/
+feedback/
+data/raw/
+**/__pycache__/

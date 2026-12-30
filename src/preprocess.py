@@ -1,5 +1,6 @@
 import argparse 
 import os 
+import joblib
 import pandas as pd 
 from sklearn.model_selection import train_test_split 
 from sklearn.preprocessing import StandardScaler, MinMaxScaler   
@@ -16,6 +17,8 @@ def preprocess(df, scaler="standard", test_size=0.2, seed=42):
         cols = X_train.columns         
         X_train = pd.DataFrame(sc.fit_transform(X_train), columns=cols, index=X_train.index)         
         X_test = pd.DataFrame(sc.transform(X_test), columns=cols, index=X_test.index)     
+        os.makedirs("data/processed", exist_ok=True)
+        joblib.dump(sc, "data/processed/scaler.joblib")
         return X_train.assign(target=y_train), X_test.assign(target=y_test)   
 if __name__ == "__main__":     
     p = argparse.ArgumentParser()     
